@@ -47,8 +47,10 @@ class Van:
     
     
     def value_on(self, date: datetime) -> float:
-        t = datetime.now()  # using today as an example, but could be any date
-        td = t - self.manufacture_date
+        td = date - self.manufacture_date
         yrs = td.total_seconds() / (60 * 60 * 24 * 365)
         # V = RRP / 1.6^t
         p = self.rrp / (1.6**yrs)
+
+        return p
+    
