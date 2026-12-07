@@ -21,3 +21,29 @@ class Van:
             raise ValueError(
                 f"X-section outside acceptable range (2.5 <= {self.cross_section}! <= 4.0)"
             )
+    density_of_air = 1.225  # kg m^-3
+    MS_TO_MPH  = 2.23694 # convert to mph
+    
+class Van:
+    rrp: float
+    engine_power: float
+    drag_coefficient: float
+    cross_section: float
+
+
+
+
+    @property
+    def top_speed(self) -> float:
+        
+    # Calculate and return top speed in mph
+    # top speed = cube root of (2P / (ρ × A × C_drag))
+        highest_ts = MS_TO_MPH * (
+        2.0
+        * self.engine_power #In the class, the values are stored as attributes on self
+        / density_of_air
+        / self.drag_coefficient
+        / self.cross_section
+    ) ** (1.0 / 3.0)
+        
+        return
