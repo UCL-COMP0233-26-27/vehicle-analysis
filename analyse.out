@@ -1,0 +1,2 @@
+Most valuable vehicle is currently {'type': 'car', 'Plate': 'AEAYSXJ', 'RRP': 74.06, 'Engine Power': 84668.3, 'Drag Coefficient': 0.211, 'Cross Section': 2.2, 'Manufacture Date': Timestamp('2026-11-04 00:00:00')} at effective price 69.50577464907727
+Fastest vehicle is {'type': 'car', 'Plate': 'H17BNWD', 'RRP': 71.551, 'Engine Power': 136679.75, 'Drag Coefficient': 0.169, 'Cross Section': 2.1, 'Manufacture Date': Timestamp('2022-04-17 00:00:00')} with top speed 191.6395003646613 mph
