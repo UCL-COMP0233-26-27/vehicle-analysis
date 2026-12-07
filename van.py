@@ -43,7 +43,7 @@ class Van:
         / self.cross_section
     ) ** (1.0 / 3.0)
         
-        return 
+        return speed
     
     
     def value_on(self, date: datetime) -> float:
