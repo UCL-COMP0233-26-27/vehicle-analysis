@@ -4,6 +4,7 @@ from datetime import datetime
 density_of_air = 1.225  # kg m^-3
 MS_TO_MPH  = 2.23694 # convert to mph
 
+
 @dataclass
 class Van:
     plate: str
@@ -34,7 +35,7 @@ class Van:
         
     # Calculate and return top speed in mph
     # top speed = cube root of (2P / (ρ × A × C_drag))
-        highest_ts = MS_TO_MPH * (
+        speed = MS_TO_MPH * (
         2.0
         * self.engine_power #In the class, the values are stored as attributes on self
         / density_of_air
@@ -42,4 +43,12 @@ class Van:
         / self.cross_section
     ) ** (1.0 / 3.0)
         
-        return
+        return 
+    
+    
+    def value_on(self, date: datetime) -> float:
+        t = datetime.now()  # using today as an example, but could be any date
+        td = t - self.manufacture_date
+        yrs = td.total_seconds() / (60 * 60 * 24 * 365)
+        # V = RRP / 1.6^t
+        p = self.rrp / (1.6**yrs)
