@@ -1,11 +1,17 @@
 from dataclasses import dataclass
 from datetime import datetime
 
+density_of_air = 1.225  # kg m^-3
+MS_TO_MPH  = 2.23694 # convert to mph
+
 @dataclass
 class Van:
     plate: str
     manufacture_date: datetime
     cross_section: float
+    rrp: float
+    engine_power: float
+    drag_coefficient: float
 
     def __post_init__(self) -> None:
     # Run validation checks or post-input value processing here
@@ -21,16 +27,6 @@ class Van:
             raise ValueError(
                 f"X-section outside acceptable range (2.5 <= {self.cross_section}! <= 4.0)"
             )
-    density_of_air = 1.225  # kg m^-3
-    MS_TO_MPH  = 2.23694 # convert to mph
-    
-class Van:
-    rrp: float
-    engine_power: float
-    drag_coefficient: float
-    cross_section: float
-
-
 
 
     @property
